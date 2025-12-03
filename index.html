@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" /> 
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Aayushma • Frontend Developer</title>
+	<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+	<header id="hero">
+		<video autoplay loop muted playsinline id="video-background">
+			<source src="background.mp4" type="video/mp4" />
+			Video background unavailable.
+		</video>
+		<nav class="navbar" aria-label="Primary">
+		  <span class="logo">Aayushma</span>
+		  
+		  <ul class="nav-links" aria-label="Section links">
+		  <li><a href="#about">About</a></li>	
+		  <li><a href="#skills">Skills</a></li>
+		  <li><a href="#projects">Projects</a></li>
+		  <li><a href="#contact">Contact</a></li>
+		</ul>
+		<button class="menu-toggle" aria-expanded="false" aria-label="Toggle navigation" id="menu-button">
+	  ☰
+		</button>
+	</nav>
+	<div class="hero-content">
+		<h1>Frontend Developer & UI/UX Enthusiast</h1>
+		<p>Building simple, responsive websites. </p>
+	</div>
+	</header>
+
+	<main>
+	<section id="about" aria-label="About">
+	<div class="container">
+		<h2>About</h2>
+		<p>
+			Hi, I'm <strong>Aayushma Poudyal</strong> from Bhaktapur, Nepal. I build websites that are clear and easy to use using HTML, CSS, and JavaScript.
+		</p>
+	</div>
+	</section>
+
+	<section id="skills" aria-label="Skills">
+	<div class="container">
+	<h2>Skills</h2>
+	<ul class="skills-list">
+	<li>HTML5</li>
+	<li>CSS3</li>
+	<li>JavaScript</li>
+	<li>Responsive Design</li>
+	<li>Accessibilty (ARIA basics)</li>
+	</ul>
+	</div>
+	</section>
+
+	<section id="projects" aria-label="Projects">
+      <div class="container">
+        <h2>Projects</h2>
+        <div id="projects-grid">
+          <article class="project-card">
+            <h3>Portfolio Landing</h3>
+            <p>A clean hero section with video background and responsive navigation.</p>
+            <button class="details-btn">View details</button>
+          </article>
+
+          <article class="project-card">
+            <h3>Grid Gallery</h3>
+            <p>Responsive CSS Grid layout with flexible cards.</p>
+            <button class="details-btn">View details</button>
+          </article>
+
+          <article class="project-card">
+            <h3>Form UX</h3>
+            <p>Accessible form with simple validation and user feedback.</p>
+            <button class="details-btn">View details</button>
+          </article>
+        </div>
+      </div>
+    </section>
+    
+    <section id="contact" aria-label="Contact">
+      <div class="container">
+        <h2>Contact</h2>
+        <form id="contact-form-id" novalidate>
+          <div class="form-field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" required />
+            <small class="error-msg" id="name-error" aria-live="polite"></small>
+          </div>
+
+          <div class="form-field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required />
+            <small class="error-msg" id="email-error" aria-live="polite"></small>
+          </div>
+
+          <div class="form-field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" required></textarea>
+            <small class="error-msg" id="message-error" aria-live="polite"></small>
+          </div>
+
+          <button type="submit">Send</button>
+          <div id="form-message" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+ <footer aria-label="Footer">
+    <div class="container">
+      <p>© <span id="year"></span> • By Aayushma</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

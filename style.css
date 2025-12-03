@@ -1,0 +1,213 @@
+:root {
+  --bg: #fdf6e3;
+  --text: #2c2c2c;
+  --accent: #e07a5f;
+  --accent-dark: #3d405b;
+  --highlight: #81b29a;
+  --hover: #f4a261;
+  --card-bg: #ffffff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+}
+
+.container { width: 90%; max-width: 1100px; margin: 0 auto; }
+
+#hero {
+  position: relative;
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+#video-background {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  filter: brightness(0.75) contrast(1.05);
+}
+
+.navbar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  position: relative;
+  z-index: 10;
+}
+.logo {
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--accent-dark);
+}
+.menu-toggle {
+  background: transparent;
+  color: var(--accent-dark);
+  border: 1px solid var(--accent-dark);
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+}
+.nav-links {
+  list-style: none;
+  display: none;
+  flex-direction: column;
+  width: 100%;
+  text-align: center;
+  gap: 0.5rem;
+}
+.nav-links.open { display: flex; }
+.nav-links a {
+  color: var(--accent-dark);
+  text-decoration: none;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+}
+.nav-links a:hover {
+  background: var(--hover);
+  color: white;
+}
+
+.hero-content {
+  text-align: center;
+  margin-top: 2.5rem;
+  padding: 2rem 1rem;
+  color: var(--accent-dark);
+}
+.hero-content h1 { font-size: 1.6rem; }
+.hero-content p { margin-top: 0.5rem; }
+
+section {
+  padding: 3rem 0;
+}
+section h2 {
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+  color: var(--accent);
+}
+
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  list-style: none;
+  margin-top: 1rem;
+}
+.skills-list li {
+  background: var(--highlight);
+  color: white;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+}
+
+#projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+.project-card {
+  background: var(--card-bg);
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 1.25rem;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+}
+.project-card h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.1rem;
+  color: var(--accent-dark);
+}
+.project-card p {
+  color: var(--text);
+  margin-bottom: 0.75rem;
+}
+.details-btn {
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+}
+.details-btn:hover {
+  background: var(--hover);
+}
+
+.form-field { margin-bottom: 1rem; }
+label {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--accent-dark);
+}
+input, textarea {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  background: #fff;
+  color: var(--text);
+}
+input:focus, textarea:focus {
+  outline: 2px solid var(--accent);
+}
+button[type="submit"] {
+  background: var(--highlight);
+  color: white;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  padding: 0.6rem 0.9rem;
+  cursor: pointer;
+}
+button[type="submit"]:hover {
+  background: var(--hover);
+}
+.error-msg {
+  display: block;
+  margin-top: 0.25rem;
+  color: #d9534f;
+  min-height: 1em;
+}
+#form-message {
+  margin-top: 0.75rem;
+}
+
+footer {
+  padding: 2rem 0;
+  border-top: 1px solid #ccc;
+  text-align: center;
+  color: var(--accent-dark);
+}
+
+@media screen and (min-width: 768px) {
+  .navbar {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+  .nav-links {
+    display: flex;
+    flex-direction: row;
+    width: auto;
+    gap: 0.5rem;
+  }
+  .menu-toggle { display: none; }
+  section { padding: 4rem 0; }
+  .hero-content h1 { font-size: 2rem; }
+}
+
+@media screen and (min-width: 1024px) {
+  .hero-content { margin-top: 4rem; }
+  .hero-content h1 { font-size: 2.4rem; }
+  .container { width: 85%; }
+  #projects-grid { gap: 1.5rem; }
+}
